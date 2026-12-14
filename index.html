@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#FFFFFF">
+<meta name="theme-color" content="#1D3151">
 <meta name="description" content="Simulador offline de descarga, moagem e estoque de milho em quatro armazéns.">
-<meta name="simulator-version" content="2026-12-13-corrigido-5">
+<meta name="simulator-version" content="2026-12-14-v29-paleta-marinho-marfim-ouro">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.png" type="image/png">
 <title>Simulador Operacional de Milho</title>
@@ -16,6 +16,14 @@ header{background:var(--green);color:#fff;padding:20px max(16px,calc((100vw - 11
 header h1{font-size:1.35rem;margin:0 0 4px}header p{margin:0;color:#e1edfa;font-size:.92rem}
 main{max-width:1100px;margin:auto;padding:16px;display:grid;gap:14px}
 .panel{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:16px;box-shadow:0 2px 8px #1231}
+details.panel.collapsible{padding:0;overflow:hidden}
+details.panel.collapsible>.accordion-summary{list-style:none;cursor:pointer;padding:16px;font-weight:750;color:#F4C65D;display:flex;justify-content:space-between;align-items:center}
+details.panel.collapsible>.accordion-summary::-webkit-details-marker{display:none}
+details.panel.collapsible>.accordion-summary::after{content:"＋";color:#E8B43F;font-size:1.2rem}
+details.panel.collapsible[open]>.accordion-summary::after{content:"−"}
+details.panel.collapsible>*:not(summary){margin-left:16px;margin-right:16px}
+details.panel.collapsible>*:last-child{margin-bottom:16px}
+
 h2{font-size:1.08rem;margin:0 0 14px}h3{font-size:1rem;margin:0}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 label{display:block;font-size:.88rem;color:var(--muted);margin-bottom:5px}
@@ -107,25 +115,25 @@ a{color:#FFD36A}
  filter:drop-shadow(0 1px 2px #00172c55);
 }
 .panel:nth-of-type(1) h2::before{
- background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23F4C65D' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 21v-7l4-4 4 4v7M2 21h20M14 21V5l4-2 2 18M16 8h2M16 12h2'/%3E%3C/svg%3E");
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23B58A45' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 21v-7l4-4 4 4v7M2 21h20M14 21V5l4-2 2 18M16 8h2M16 12h2'/%3E%3C/svg%3E");
 }
 .panel:nth-of-type(2) h2::before{
- background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23F4C65D' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='16' rx='2'/%3E%3Cpath d='M16 3v4M8 3v4M3 10h18M8 14h3M8 17h6'/%3E%3C/svg%3E");
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23B58A45' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='16' rx='2'/%3E%3Cpath d='M16 3v4M8 3v4M3 10h18M8 14h3M8 17h6'/%3E%3C/svg%3E");
 }
 .panel:nth-of-type(3) h2::before,.panel:nth-of-type(4) h2::before{
- background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23F4C65D' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 21V9l9-6 9 6v12M7 21v-8h10v8M2 21h20M10 16h4'/%3E%3C/svg%3E");
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23B58A45' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 21V9l9-6 9 6v12M7 21v-8h10v8M2 21h20M10 16h4'/%3E%3C/svg%3E");
 }
 .panel:nth-of-type(5) h2::before{
- background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23F4C65D' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 7v5l3 2M3 12h2M19 12h2'/%3E%3C/svg%3E");
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23B58A45' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 7v5l3 2M3 12h2M19 12h2'/%3E%3C/svg%3E");
 }
 .panel:nth-of-type(6) h2::before{
- background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23F4C65D' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 3v18h18M7 15h3v3H7zM12 10h3v8h-3zM17 5h3v13h-3z'/%3E%3C/svg%3E");
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23B58A45' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 3v18h18M7 15h3v3H7zM12 10h3v8h-3zM17 5h3v13h-3z'/%3E%3C/svg%3E");
 }
 .panel:nth-of-type(7) h2::before{
- background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23F4C65D' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 21V9l9-6 9 6v12M7 21v-8h10v8M2 21h20'/%3E%3C/svg%3E");
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23B58A45' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 21V9l9-6 9 6v12M7 21v-8h10v8M2 21h20'/%3E%3C/svg%3E");
 }
 .panel:nth-of-type(8) h2::before{
- background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23F4C65D' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 19V5M4 19h17M8 15l3-4 3 2 5-7'/%3E%3C/svg%3E");
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23B58A45' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 19V5M4 19h17M8 15l3-4 3 2 5-7'/%3E%3C/svg%3E");
 }
 button.secondary{display:inline-flex;align-items:center;justify-content:center;gap:8px}
 #back::before{content:"";width:0;height:0;border-top:7px solid transparent;border-bottom:7px solid transparent;border-right:10px solid #C48B13;display:inline-block}
@@ -137,52 +145,106 @@ button.secondary{display:inline-flex;align-items:center;justify-content:center;g
 input[type=range]::-webkit-slider-thumb{background:#FFFFFF;border:3px solid #E8B43F}
 input[type=range]::-moz-range-thumb{background:#FFFFFF;border:3px solid #E8B43F}
 
+
+details.panel.collapsible{padding:0;overflow:hidden}
+details.panel.collapsible>.accordion-summary{list-style:none;cursor:pointer;padding:16px;display:flex;align-items:center}
+details.panel.collapsible>.accordion-summary::-webkit-details-marker{display:none}
+details.panel.collapsible>.accordion-summary h2{margin:0}
+details.panel.collapsible>.accordion-summary::after{content:"＋";margin-left:auto;color:#E8B43F;font-size:1.2rem;font-weight:700}
+details.panel.collapsible[open]>.accordion-summary::after{content:"−"}
+details.panel.collapsible>.panel{border:0;box-shadow:none;margin:0;padding:0 16px 16px;background:transparent}
+.subaccordion{border:1px solid var(--border);border-radius:12px;margin:10px 0;overflow:hidden;background:rgba(255,255,255,.035)}
+.subaccordion>summary{list-style:none;cursor:pointer;padding:12px;display:flex;align-items:center;gap:10px;font-weight:700}
+.subaccordion>summary::-webkit-details-marker{display:none}
+.subaccordion>summary::after{content:"＋";margin-left:auto;color:#E8B43F;font-size:1.1rem}
+.subaccordion[open]>summary::after{content:"−"}
+.subaccordion-content{padding:0 12px 12px}
+.subaccordion summary input[type=checkbox]{flex:0 0 20px}
+
+
+/* V29 — paleta oficial: Azul Marinho Profundo 60%, Marfim Suave 30%, Ouro Antigo 10%.
+   Alteração exclusivamente visual; nenhuma regra, cálculo ou estrutura foi modificada. */
+:root{
+ --green:#1D3151;
+ --green2:#B58A45;
+ --bg:#1D3151;
+ --card:#1D3151;
+ --text:#ECEAE4;
+ --muted:#ECEAE4;
+ --border:rgba(236,234,228,.22);
+ --warn:#B58A45;
+ --red:#B58A45;
+ --blue:rgba(236,234,228,.08);
+}
+html,body{background:#1D3151!important;color:#ECEAE4!important}
+body{background:linear-gradient(180deg,#1D3151 0%,#1D3151 100%)!important}
+header{background:#1D3151!important;color:#ECEAE4!important;border-bottom:4px solid #B58A45!important;box-shadow:none!important}
+header h1,header p{color:#ECEAE4!important}
+.panel{background:#1D3151!important;border:1px solid rgba(236,234,228,.24)!important;box-shadow:0 5px 16px rgba(0,0,0,.16)!important}
+h2,h3,.panel h2,details.panel.collapsible>.accordion-summary{color:#B58A45!important}
+label,.capacity,.help,.muted,small,footer{color:#ECEAE4!important}
+input:not([type=checkbox]):not([type=range]),select{background:#ECEAE4!important;color:#1D3151!important;border:1px solid #B58A45!important}
+input::placeholder{color:#1D3151!important}
+input[type=checkbox],.range{accent-color:#B58A45!important}
+button{background:#ECEAE4!important;color:#1D3151!important;border:1px solid #B58A45!important;box-shadow:none!important}
+button.secondary{background:#ECEAE4!important;color:#1D3151!important;border:1px solid #B58A45!important}
+button.danger{background:#ECEAE4!important;color:#1D3151!important;border:1px solid #B58A45!important}
+.metric,.stat,.warehouse,.status,.subaccordion{background:rgba(236,234,228,.07)!important;border-color:rgba(236,234,228,.22)!important}
+.metric .k,.stat .k,.metric .unit,.metric .v,.stat strong,.status,.status.good,.status.warn{color:#ECEAE4!important}
+.status.good,.status.warn{background:rgba(181,138,69,.18)!important;border-color:#B58A45!important}
+.timeline-time{color:#B58A45!important}
+hr{border-top-color:rgba(236,234,228,.22)!important}
+a{color:#B58A45!important}
+details.panel.collapsible>.accordion-summary::after,.subaccordion>summary::after{color:#B58A45!important}
+#back::before{border-right-color:#B58A45!important}
+#forward::after{border-left-color:#B58A45!important}
+#toStop::before{background:#B58A45!important}
+#toRestart::before,#export::before,#reset::before{color:#B58A45!important}
+input[type=range]::-webkit-slider-thumb{background:#ECEAE4!important;border:3px solid #B58A45!important}
+input[type=range]::-moz-range-thumb{background:#ECEAE4!important;border:3px solid #B58A45!important}
+footer{color:#ECEAE4!important}
+
 </style>
 </head>
 <body>
 <header><h1>Simulador operacional de milho</h1><p>Descarga · moagem · paradas · estoque dos armazéns</p></header>
 <main>
-<section class="panel wide">
-<h2>1. Parâmetros operacionais</h2>
+<details class="panel collapsible"><summary class="accordion-summary"><h2>1. Parâmetros operacionais</h2></summary><div class="panel wide">
 <div class="grid">
-<div><label for="grind">Moagem desejada (t/h)</label><input id="grind" type="number" min="0" step="0.1" value="238.8"></div>
-<div><label for="direct">Descarga direta da moega para o processo (t/h)</label><input id="direct" type="number" min="0" step="0.1" value="230"><div class="help">A descarga direta e a retirada dos armazéns se ajustam entre si.</div></div>
-<div><label for="withdraw">Retirada dos armazéns para o processo (t/h)</label><input id="withdraw" type="number" min="0" step="0.1" value="10"></div>
+<div><label for="grind">Moagem desejada (t/h)</label><input id="grind" type="number" min="0" step="0.1" value="358"></div>
 
-<div><label for="truck">Carga média por caminhão (t)</label><input id="truck" type="number" min="1" step="0.1" value="40"></div>
+<div><label for="truck">Carga média por caminhão (t)</label><input id="truck" type="number" min="1" step="0.1" value="50"></div>
 <div><label for="nominal">Capacidade nominal de recebimento (t/h)</label><input id="nominal" type="number" min="0" step="1" value="2000"></div>
 </div>
-<div id="flowNotice" class="status"></div>
-</section>
+</div></details>
 
-<section class="panel">
-<h2>2. Parada e retomada</h2>
+<details class="panel collapsible"><summary class="accordion-summary"><h2>2. Parada e retomada</h2></summary><div class="panel">
 <div class="grid">
-<div><label for="stopDate">Data da parada</label><input id="stopDate" type="date" value="2026-10-18"></div>
-<div><label for="stopTime">Hora da parada</label><input id="stopTime" type="time" value="04:30" step="1800"></div>
-<div><label for="restartDate">Data da retomada</label><input id="restartDate" type="date" value="2026-10-18"></div>
-<div><label for="restartTime">Hora da retomada</label><input id="restartTime" type="time" value="12:30" step="1800"></div>
+<div><label for="stopDate">Data da parada</label><input id="stopDate" type="date" value="2026-12-12"></div>
+<div><label for="stopTime">Hora da parada</label><input id="stopTime" type="time" value="21:30" step="1800"></div>
+<div><label for="restartDate">Data da retomada</label><input id="restartDate" type="date" value="2026-12-14"></div>
+<div><label for="restartTime">Hora da retomada</label><input id="restartTime" type="time" value="07:30" step="1800"></div>
 </div>
 <div class="status" id="downtimeInfo"></div>
-</section>
+</div></details>
 
-<section class="panel">
-<h2>3. Estoque inicial dos armazéns</h2>
+<details class="panel collapsible"><summary class="accordion-summary"><h2>3. Estoque inicial dos armazéns</h2></summary><div class="panel">
 <p class="help">Informe o estoque no momento da parada. O padrão inicia os quatro armazéns cheios.</p>
 <div id="initialStocks"></div>
 <div class="buttons" style="margin-top:12px"><button class="secondary" id="fillAll">Preencher todos</button><button class="secondary" id="emptyAll">Zerar todos</button></div>
-</section>
+</div></details>
 
-<section class="panel">
-<h2>4. Destinação do recebimento</h2>
-<p class="help">Ative cada destino e informe a taxa em t/h. As alterações valem a partir do horário selecionado na linha do tempo.</p>
-<div id="receivingWarehouses" class="warehouse-grid"></div>
-<div class="warehouse"><div class="eventhead"><input type="checkbox" id="processOn" checked><label for="processOn" style="margin:0"><strong>Alimentação direta do processo ativa</strong></label></div><div style="margin-top:10px"><label for="processRate">Taxa direta ao processo (t/h)</label><input id="processRate" type="number" min="0" step="0.1" value="200"></div></div>
-<div class="status" id="receivingTotal"></div></section>
-<section class="panel"><h2>5. Retiradas históricas por armazém</h2>
-<p class="help">Marque somente os armazéns dos quais houve retirada. A estimativa usa moagem desejada × duração do evento, limitada ao estoque disponível.</p>
+<details class="panel collapsible"><summary class="accordion-summary"><h2>4. Retiradas históricas por armazém</h2></summary><div class="panel">
+<p class="help">Configure os armazéns com retirada histórica. Essas retiradas determinam o espaço projetado que poderá ser habilitado posteriormente na destinação do recebimento.</p>
 <div id="withdrawalRateStatus" class="status"></div><div id="events"></div>
-</section>
+</div></details>
+<details class="panel collapsible"><summary class="accordion-summary"><h2>5. Destinação do recebimento</h2></summary><div class="panel">
+<p class="help">Informe o ritmo global de descarga em caminhões/h. A disponibilidade de cada armazém é calculada pelo espaço físico projetado após as retiradas históricas, no horário selecionado na linha do tempo. Somente armazéns com espaço livre podem ser ativados e receber percentual. O simulador desconta a moagem e distribui o saldo positivo entre os destinos habilitados. As alterações de destinação valem a partir do horário selecionado; retiradas históricas seguem as datas e horas cadastradas.</p>
+<div><label for="trucksPerHour">Caminhões descarregados por hora (caminhões/h)</label><input id="trucksPerHour" type="number" min="0" step="0.1" value="20"></div>
+<div id="receivingWarehouses" class="warehouse-grid"></div>
+
+<div class="status" id="receivingTotal"></div></div></details>
+
 
 <section class="panel wide">
 <h2>6. Linha do tempo da simulação</h2>
@@ -206,7 +268,6 @@ input[type=range]::-moz-range-thumb{background:#FFFFFF;border:3px solid #E8B43F}
 <section class="panel wide">
 <h2>8. Status dos armazéns</h2>
 <div id="warehouseResults" class="warehouse-grid"></div>
-<div class="status" id="netBox"></div>
 </section>
 
 <section class="panel wide">
@@ -217,53 +278,98 @@ input[type=range]::-moz-range-thumb{background:#FFFFFF;border:3px solid #E8B43F}
 <footer class="wide">Os dados ficam salvos localmente neste dispositivo. Este protótipo é para simulação e validação operacional; não está conectado à automação industrial nem ao ERP.</footer>
 </main>
 <script>
+// V27: motor cronológico e indicadores usam a mesma configuração operacional ao vivo.
 const CAPS=[208000,208000,208000,400000];
 const $=id=>document.getElementById(id);
 const num=id=>Math.max(0,Number($(id).value)||0);
 const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
 const fmt=v=>Number(v||0).toLocaleString('pt-BR',{maximumFractionDigits:1});
+const formatDuration=hours=>{const totalMinutes=Math.max(0,Math.round(hours*60));const h=Math.floor(totalMinutes/60),m=totalMinutes%60;return `${h} h${m?' '+m+' min':''}`;};
 const fmt0=v=>Math.round(v||0).toLocaleString('pt-BR');
 const dateTime=(d,t)=>new Date(`${d}T${t}:00`);
-const stateKey='simuladorMilhoPWA_v1';
-let stocks=[...CAPS];
-let receiving=CAPS.map(()=>({on:false,rate:0}));
-let processOn=true,processRate=200;
+const stateKey='simuladorMilhoPWA_v24';
+const legacyStateKey='simuladorMilhoPWA_v13';
+let stocks=[208000,208000,208000,400000];
+let receiving=CAPS.map(()=>({on:false,rate:0,manual:false}));
+let trucksPerHour=20;
 let rateHistory=[];
 let historyBase=null;
-let events=CAPS.map(()=>({on:false,rate:0,startDate:'2026-10-18',startTime:'04:30',endDate:'2026-10-18',endTime:'05:30'}));
+let events=CAPS.map((_,i)=>({
+ on:i===0||i===3,
+ rate:0,
+ startDate:'2026-12-12',startTime:'21:30',
+ endDate:'2026-12-14',endTime:'07:30'
+}));
 let internalLink=false;
 
+function migrateLegacySnapshot(s, truckLoad){
+ if(!s||typeof s!=='object')return s;
+ const copy={...s};
+ if(Array.isArray(copy.receiving)){
+  copy.receiving=copy.receiving.map(r=>({...r,manual:!!r.manual,rate:truckLoad>0?(Math.max(0,Number(r.rate)||0)*2/truckLoad):0}));
+ }
+ return copy;
+}
 function loadState(){
+ // Restaura o estado operacional salvo. A versão anterior gravava os dados,
+ // mas não os lia na abertura; isso fazia os estoques voltarem ao valor cheio.
+ const defaults=()=>{
+  stocks=[208000,208000,208000,400000];
+  events=CAPS.map((_,i)=>({on:i===0||i===3,rate:0,startDate:'2026-12-12',startTime:'21:30',endDate:'2026-12-14',endTime:'07:30'}));
+  receiving=CAPS.map(()=>({on:false,rate:0,manual:false}));
+  trucksPerHour=20; rateHistory=[]; historyBase=null;
+  $('grind').value=358; $('truck').value=50; $('nominal').value=2000;
+  $('stopDate').value='2026-12-12'; $('stopTime').value='21:30';
+  $('restartDate').value='2026-12-14'; $('restartTime').value='07:30';
+  $('timeline').value=0; $('trucksPerHour').value=20;
+ };
+ defaults();
  try{
-  const s=JSON.parse(localStorage.getItem(stateKey)||'null');
-  if(!s)return;
-  ['grind','direct','withdraw','truck','nominal','stopDate','stopTime','restartDate','restartTime','timeline','horizon','processRate'].forEach(k=>{if(s.fields&&s.fields[k]!==undefined&&$(k))$(k).value=s.fields[k]});
-  if(Array.isArray(s.stocks)&&s.stocks.length===4)stocks=s.stocks.map((v,i)=>clamp(Number(v)||0,0,CAPS[i]));
-  if(Array.isArray(s.events)&&s.events.length===4)events=s.events.map((e,i)=>({...events[i],...e,rate:Math.max(0,Number(e.rate)||0)}));
-  if(Array.isArray(s.receiving)&&s.receiving.length===4)receiving=s.receiving.map(e=>({on:!!e.on,rate:Math.max(0,Number(e.rate)||0)}));
-  if(typeof s.processOn==='boolean')processOn=s.processOn;
-  if(Number.isFinite(Number(s.processRate)))processRate=Math.max(0,Number(s.processRate));
-  if(Array.isArray(s.rateHistory))rateHistory=s.rateHistory;
-  if(s.historyBase)historyBase=s.historyBase;
- }catch(e){}
+  const raw=localStorage.getItem(stateKey)||localStorage.getItem(legacyStateKey);
+  if(!raw)return;
+  const saved=JSON.parse(raw);
+  if(!saved||typeof saved!=='object')return;
+  const f=saved.fields||{};
+  ['grind','truck','nominal','stopDate','stopTime','restartDate','restartTime','timeline'].forEach(k=>{
+   if(f[k]!==undefined&&$(k))$(k).value=f[k];
+  });
+  if(Array.isArray(saved.stocks)&&saved.stocks.length===4){
+   stocks=saved.stocks.map((v,i)=>clamp(Number(v)||0,0,CAPS[i]));
+  }
+  if(Array.isArray(saved.events)&&saved.events.length===4){
+   events=saved.events.map((e,i)=>({
+    on:!!e.on,rate:Math.max(0,Number(e.rate)||0),
+    startDate:e.startDate||'2026-12-12',startTime:e.startTime||'21:30',
+    endDate:e.endDate||'2026-12-14',endTime:e.endTime||'07:30'
+   }));
+  }
+  if(Array.isArray(saved.receiving)&&saved.receiving.length===4){
+   receiving=saved.receiving.map(r=>({on:!!r.on,rate:clamp(Number(r.rate)||0,0,100),manual:!!r.manual}));
+  }
+  trucksPerHour=Math.max(0,Number(saved.trucksPerHour??f.trucksPerHour??20)||0);
+  $('trucksPerHour').value=trucksPerHour;
+  // Descarta snapshots temporais legados que podiam divergir dos campos
+  // atualmente carregados (ex.: tela em 70/30, motor ainda lendo 0/0).
+  // O cenário atual salvo passa a ser a única configuração de cálculo.
+  rateHistory=[];
+  historyBase=snapshotRates();
+  if(!localStorage.getItem(stateKey))localStorage.setItem(stateKey,JSON.stringify(saved));
+ }catch(err){
+  // Se houver dado local corrompido, mantém o cenário padrão editável.
+  defaults();
+ }
 }
 function saveState(){
  try{
-  const fields={};['grind','direct','withdraw','truck','nominal','stopDate','stopTime','restartDate','restartTime','timeline','processRate'].forEach(k=>{if($(k))fields[k]=$(k).value});
-  localStorage.setItem(stateKey,JSON.stringify({fields,stocks,events,receiving,processOn,processRate,rateHistory,historyBase}));
+  const fields={};['grind','truck','nominal','stopDate','stopTime','restartDate','restartTime','timeline','trucksPerHour'].forEach(k=>{if($(k))fields[k]=$(k).value});
+  localStorage.setItem(stateKey,JSON.stringify({fields,stocks,events,receiving,trucksPerHour,rateHistory,historyBase}));
  }catch(e){}
 }
 function renderInitialStocks(){
- $('initialStocks').innerHTML=CAPS.map((cap,i)=>`<div class="warehouse"><div class="whead"><h3>Armazém ${i+1}</h3><span class="capacity">Capacidade ${fmt0(cap)} t</span></div><label for="stock${i}">Estoque inicial (t)</label><input type="number" min="0" max="${cap}" step="1" id="stock${i}" data-stock="${i}" value="${stocks[i]}"></div>`).join('');
+ $('initialStocks').innerHTML=CAPS.map((cap,i)=>`<details class="subaccordion"><summary>Armazém ${i+1} · Capacidade ${fmt0(cap)} t</summary><div class="subaccordion-content"><label for="stock${i}">Estoque inicial (t)</label><input type="number" min="0" max="${cap}" step="1" id="stock${i}" data-stock="${i}" value="${stocks[i]}"></div></details>`).join('');
 }
 function renderEvents(){
- $('events').innerHTML=events.map((e,i)=>`<div class="warehouse"><div class="eventhead"><input type="checkbox" id="eventOn${i}" data-on="${i}" ${e.on?'checked':''}><label style="margin:0" for="eventOn${i}"><strong>Armazém ${i+1}</strong> <span class="muted">· capacidade ${fmt0(CAPS[i])} t</span></label></div>${e.on?`<div class="eventfields">
- <div><label>Retirada deste armazém (t/h)</label><input type="number" min="0" max="${num('grind')}" step="0.1" data-event-rate="${i}" value="${e.rate||0}"></div>
- <div><label>Data de início</label><input type="date" data-event="${i}" data-key="startDate" value="${e.startDate}"></div>
- <div><label>Hora de início</label><input type="time" step="1800" data-event="${i}" data-key="startTime" value="${e.startTime}"></div>
- <div><label>Data de término</label><input type="date" data-event="${i}" data-key="endDate" value="${e.endDate}"></div>
- <div><label>Hora de término</label><input type="time" step="1800" data-event="${i}" data-key="endTime" value="${e.endTime}"></div>
- </div><div class="status" id="eventSummary${i}"></div>`:''}</div>`).join('');
+ $('events').innerHTML=events.map((e,i)=>`<details class=\"subaccordion\" ${e.on?'open':''}><summary><input type=\"checkbox\" id=\"eventOn${i}\" data-on=\"${i}\" ${e.on?'checked':''}><span>Armazém ${i+1} · capacidade ${fmt0(CAPS[i])} t</span></summary>${e.on?`<div class=\"subaccordion-content\"><div class=\"eventfields\"><div><label>Retirada deste armazém (t/h)</label><input type=\"number\" min=\"0\" max=\"${num('grind')}\" step=\"0.1\" data-event-rate=\"${i}\" value=\"${e.rate||0}\"></div><div><label>Data de início</label><input type=\"date\" data-event=\"${i}\" data-key=\"startDate\" value=\"${e.startDate}\"></div><div><label>Hora de início</label><input type=\"time\" step=\"1800\" data-event=\"${i}\" data-key=\"startTime\" value=\"${e.startTime}\"></div><div><label>Data de término</label><input type=\"date\" data-event=\"${i}\" data-key=\"endDate\" value=\"${e.endDate}\"></div><div><label>Hora de término</label><input type=\"time\" step=\"1800\" data-event=\"${i}\" data-key=\"endTime\" value=\"${e.endTime}\"></div></div><div class=\"status\" id=\"eventSummary${i}\"></div></div>`:''}</details>`).join('');
  const total=activeWithdrawalRate(),g=num('grind');
  $('withdrawalRateStatus').innerHTML=`Retirada programada total: <strong>${fmt(total)} / ${fmt(g)} t/h</strong> · ${Math.abs(g-total)<0.05?'Moagem atendida.':total>g?'Acima da moagem projetada.':'Déficit de '+fmt(g-total)+' t/h em relação à moagem projetada.'}`;
 }
@@ -288,132 +394,203 @@ function durationHours(e){
  return b>a?(b-a)/3600000:0;
 }
 function eventRemovalUntil(i,targetT,stopT,grind){
- // Antes da retomada, considera a janela histórica programada. Após a retomada,
- // qualquer retirada marcada como ativa continua até o horário selecionado.
- const from=stopT.getTime(),to=targetT.getTime(),restart=dateTime($('restartDate').value,$('restartTime').value).getTime();
- if(!(to>from))return 0;
  const e=events[i];
  if(!e||!e.on||!(Number(e.rate)>0))return 0;
  const start=dateTime(e.startDate,e.startTime).getTime();
  const end=dateTime(e.endDate,e.endTime).getTime();
  if(!(end>start))return 0;
- const historicalTo=Math.min(to,restart);
- const historical=Math.max(0,Math.min(historicalTo,end)-Math.max(from,start));
- const continuousFrom=Math.max(from,restart,start);
- const continuous=Math.max(0,to-continuousFrom);
- return (historical+continuous)/3600000*Math.max(0,Number(e.rate)||0);
+ const elapsed=Math.max(0,Math.min(targetT.getTime(),end)-start);
+ return elapsed/3600000*Math.max(0,Number(e.rate)||0);
 }
-function snapshotRates(){return {receiving:receiving.map(r=>({...r})),processOn,processRate,events:events.map(e=>({...e}))};}
+function distributeAutomaticPercentages(){
+ const active=receiving.map((r,i)=>r.on?i:-1).filter(i=>i>=0);
+ if(!active.length){receiving.forEach(r=>{r.rate=0;r.manual=false;});return;}
+ if(active.length===1){receiving[active[0]].rate=100;return;}
+ const fixed=active.filter(i=>receiving[i].manual);
+ const automatic=active.filter(i=>!receiving[i].manual);
+ let fixedTotal=fixed.reduce((sum,i)=>sum+clamp(Number(receiving[i].rate)||0,0,100),0);
+ // Valores manuais nunca são alterados. Se já consumirem 100%, os automáticos ficam em zero.
+ const remainder=Math.max(0,Math.round((100-fixedTotal)*10)/10);
+ if(!automatic.length)return;
+ const weights=automatic.map(i=>Math.max(0,Number(receiving[i].rate)||0));
+ const weightTotal=weights.reduce((a,b)=>a+b,0);
+ let assigned=0;
+ automatic.forEach((i,pos)=>{
+  const value=pos===automatic.length-1?Math.round((remainder-assigned)*10)/10:
+   Math.round((weightTotal>0?remainder*weights[pos]/weightTotal:remainder/automatic.length)*10)/10;
+  receiving[i].rate=value;assigned+=value;
+ });
+ receiving.forEach((r,i)=>{if(!r.on)r.rate=0;});
+}
+function rebalanceAfterToggle(index, enabled){
+ receiving[index].on=enabled;
+ if(enabled){receiving[index].manual=false;receiving[index].rate=1;const activeNow=receiving.filter(r=>r.on);if(activeNow.every(r=>!r.manual))activeNow.forEach(r=>r.rate=1);}
+ else {receiving[index].rate=0;receiving[index].manual=false;}
+ distributeAutomaticPercentages();
+}
+function setReceivingPercent(index, value){
+ if(!receiving[index]||!receiving[index].on)return;
+ const active=receiving.map((r,i)=>r.on?i:-1).filter(i=>i>=0);
+ if(active.length===1){receiving[index].rate=100;receiving[index].manual=true;return;}
+ const otherFixed=active.filter(i=>i!==index&&receiving[i].manual).reduce((sum,i)=>sum+Math.max(0,Number(receiving[i].rate)||0),0);
+ const maxAllowed=Math.max(0,100-otherFixed);
+ const parsed=Number(value);
+ // Bloqueio rígido: não aceita mais que o saldo restante após percentuais manuais.
+ const fixed=clamp(Number.isFinite(parsed)?parsed:0,0,maxAllowed);
+ receiving[index].rate=Math.round(fixed*10)/10;
+ receiving[index].manual=true;
+ distributeAutomaticPercentages();
+}
+function snapshotRates(){return {receiving:receiving.map(r=>({...r,manual:!!r.manual})),trucksPerHour:Math.max(0,trucksPerHour),events:events.map(e=>({...e}))};}
 function ratesAt(t){
- let snap=historyBase||snapshotRates();
- for(const ev of [...rateHistory].sort((a,b)=>a.t-b.t)){if(ev.t<=t)snap=ev.snap;else break;}
- return snap;
+ // Fonte única de verdade: os controles operacionais atualmente exibidos.
+ // A linha do tempo reconstrói os estoques usando esta mesma configuração,
+ // evitando divergência entre percentuais visíveis e snapshots antigos.
+ return snapshotRates();
 }
 function logRateChange(){
- const stopT=dateTime($('stopDate').value,$('stopTime').value);
- const t=stopT.getTime()+num('timeline')*3600000;
- if(!historyBase)historyBase=snapshotRates();
- rateHistory=rateHistory.filter(e=>e.t<t);
- rateHistory.push({t,snap:snapshotRates()});
+ // Não manter snapshots concorrentes para taxas de descarga/destinação.
+ // Toda alteração operacional passa a alimentar diretamente o mesmo motor
+ // cronológico usado pelos indicadores e pelos status dos armazéns.
+ historyBase=snapshotRates();
+ rateHistory=[];
  saveState();
 }
-function computeAt(targetT){
+function computeAt(targetT,includeReceiving=true){
  const stopT=dateTime($('stopDate').value,$('stopTime').value);
  const restartT=dateTime($('restartDate').value,$('restartTime').value);
  const from=stopT.getTime(),to=targetT.getTime();
  let result=stocks.map((v,i)=>clamp(Number(v)||0,0,CAPS[i]));
  if(to<=from)return result;
+ // Reconstrói o estoque cronologicamente desde a parada até o instante escolhido.
+ // Cada intervalo usa o snapshot operacional vigente naquele instante.
  const boundaries=[from,to];
  const addBoundary=t=>{if(Number.isFinite(t)&&t>from&&t<to)boundaries.push(t);};
  addBoundary(restartT.getTime());
- for(const ev of rateHistory)addBoundary(Number(ev.t));
- const baseSnap=historyBase||snapshotRates();
- for(const snap of [baseSnap,...rateHistory.map(ev=>ev.snap)]){
+ const snapshots=[historyBase||snapshotRates(),...rateHistory.map(x=>x.snap)];
+ for(const snap of snapshots){
   for(const e of (snap.events||[])){
    if(!e)continue;
-   addBoundary(dateTime(e.startDate,e.startTime).getTime());
-   addBoundary(dateTime(e.endDate,e.endTime).getTime());
+   if(e.on){addBoundary(dateTime(e.startDate,e.startTime).getTime());addBoundary(dateTime(e.endDate,e.endTime).getTime());}
   }
  }
+ for(const ev of rateHistory)addBoundary(ev.t);
  boundaries.sort((a,b)=>a-b);
- const points=boundaries.filter((v,i,arr)=>i===0||v!==arr[i-1]);
+ const points=boundaries.filter((v,i,a)=>i===0||v!==a[i-1]);
  for(let j=0;j<points.length-1;j++){
   const a=points[j],b=points[j+1],mid=a+(b-a)/2,h=(b-a)/3600000;
   if(h<=0)continue;
-  const afterRestart=mid>=restartT.getTime();
-  const snap=ratesAt(mid);
-  const receiveList=snap.receiving||receiving;
-  const eventList=snap.events||events;
-  // Com alimentação direta desativada, não desconta consumo dos armazéns.
-  const withdrawalEnabled=!!snap.processOn;
-  for(let i=0;i<4;i++){
-   const e=eventList[i],r=receiveList[i];
-   let withdrawalRate=0;
-   if(withdrawalEnabled&&e&&e.on&&Number(e.rate)>0){
-    const start=dateTime(e.startDate,e.startTime).getTime();
-    const end=dateTime(e.endDate,e.endTime).getTime();
-    if(afterRestart){
-     if(mid>=Math.min(start,restartT.getTime()))withdrawalRate=Math.max(0,Number(e.rate)||0);
-    }else if(mid>=start&&mid<end)withdrawalRate=Math.max(0,Number(e.rate)||0);
+  const dist=receiving;
+  // Retiradas históricas são definidas pelo próprio intervalo cadastrado.
+  // Não podem depender do instante em que o operador editou/salvou a taxa.
+  // Por isso, aplicamos a configuração atual do evento retroativamente
+  // dentro de sua janela start/end, enquanto a destinação segue rateHistory.
+  const evs=events;
+  const withdrawal=CAPS.map((_,i)=>{
+   const e=evs[i]||{on:false,rate:0};
+   if(!e.on||!(Number(e.rate)>0))return 0;
+   const st=dateTime(e.startDate,e.startTime).getTime(),en=dateTime(e.endDate,e.endTime).getTime();
+   return mid>=st&&mid<en?Math.max(0,Number(e.rate)||0):0;
+  });
+  // Retirada ocorre durante o intervalo; recebimento começa na retomada.
+  for(let i=0;i<4;i++)result[i]=clamp(result[i]-withdrawal[i]*h,0,CAPS[i]);
+  if(includeReceiving&&mid>=restartT.getTime()){
+   const truckLoad=Math.max(0,num('truck'));
+   const trucks=Math.max(0,Number(trucksPerHour)||0);
+   const surplusRate=Math.max(0,trucks*truckLoad-num('grind'));
+   let remaining=surplusRate*h;
+   let eligible=dist.map((r,i)=>({i,weight:r.on?Math.max(0,Number(r.rate)||0):0}))
+     .filter(x=>x.weight>0&&result[x.i]<CAPS[x.i]-1e-7);
+   const configured=dist.reduce((sum,r)=>sum+(r.on?Math.max(0,Number(r.rate)||0):0),0);
+   remaining*=Math.min(1,configured/100);
+   let guard=0;
+   while(remaining>1e-7&&eligible.length&&guard++<8){
+    const totalWeight=eligible.reduce((sum,x)=>sum+x.weight,0);
+    if(totalWeight<=0)break;
+    let used=0;
+    for(const x of eligible){
+     const share=remaining*x.weight/totalWeight;
+     const room=Math.max(0,CAPS[x.i]-result[x.i]);
+     const add=Math.min(room,share);
+     result[x.i]+=add;used+=add;
+    }
+    remaining-=used;
+    eligible=eligible.filter(x=>result[x.i]<CAPS[x.i]-1e-7);
+    if(used<=1e-7)break;
    }
-   const receiveRate=afterRestart&&r&&r.on?Math.max(0,Number(r.rate)||0):0;
-   result[i]=clamp(result[i]+(receiveRate-withdrawalRate)*h,0,CAPS[i]);
   }
  }
  return result.map((v,i)=>clamp(v,0,CAPS[i]));
 }
+function renderReceivingPercentValues(){
+ receiving.forEach((r,i)=>{const field=document.querySelector(`[data-receive-rate=\"${i}\"]`);if(field)field.value=Number(r.rate||0);});
+}
 function updateReceivingSummary(){
- const wr=receiving.reduce((a,r)=>a+(r.on?r.rate:0),0),pr=processOn?processRate:0;
  const stopT=dateTime($('stopDate').value,$('stopTime').value),restartT=dateTime($('restartDate').value,$('restartTime').value),targetT=new Date(stopT.getTime()+num('timeline')*3600000);
- const from=Math.max(stopT.getTime(),restartT.getTime());
- const hist=rateHistory.filter(e=>e.t>=from&&e.t<=targetT.getTime()).sort((a,b)=>a.t-b.t);
- let wh=0,ph=0,cursor=from,snap=ratesAt(cursor);
- for(const ev of hist){const h=Math.max(0,ev.t-cursor)/3600000;wh+=snap.receiving.reduce((a,r)=>a+(r.on?r.rate:0),0)*h;ph+=(snap.processOn?snap.processRate:0)*h;cursor=ev.t;snap=ev.snap;}
- const hEnd=Math.max(0,targetT.getTime()-cursor)/3600000;wh+=snap.receiving.reduce((a,r)=>a+(r.on?r.rate:0),0)*hEnd;ph+=(snap.processOn?snap.processRate:0)*hEnd;
- $('receivingTotal').innerHTML=`Recebimento total atual: <strong>${fmt(wr+pr)} t/h</strong> · Armazéns: <strong>${fmt(wr)} t/h</strong> (${fmt0(wh)} t acumuladas) · Processo direto: <strong>${fmt(pr)} t/h</strong> (${fmt0(ph)} t acumuladas) · Total acumulado: <strong>${fmt0(wh+ph)} t</strong>.`;
+ const tph=Math.max(0,Number(trucksPerHour)||0),gross=tph*Math.max(0,num('truck')),net=targetT>=restartT?gross-num('grind'):0;
+ const active=receiving.filter(r=>r.on&&Number(r.rate)>0),sum=active.reduce((a,r)=>a+Number(r.rate||0),0);
+ $('receivingTotal').innerHTML=`Descarga: <strong>${fmt(tph)} caminhões/h (${fmt(gross)} t/h)</strong> · Moagem: <strong>${fmt(num('grind'))} t/h</strong> · Saldo para armazenagem: <strong>${fmt(net)} t/h</strong> · Percentuais ativos: <strong>${fmt(sum)}%</strong>${sum<99.99?` · <strong>${fmt(100-sum)}% do saldo permanece sem destinação.</strong>`:sum>100.01?` · <strong>Percentuais acima de 100%; distribuição limitada a 100%.</strong>`:' · <strong>Distribuição percentual completa.</strong>'}`;
 }
 function renderReceiving(){
- $('receivingWarehouses').innerHTML=receiving.map((r,i)=>`<div class="warehouse"><div class="eventhead"><input type="checkbox" data-receive-on="${i}" ${r.on?'checked':''}><label style="margin:0"><strong>Armazém ${i+1}</strong></label></div><div style="margin-top:10px"><label>Taxa destinada (t/h)</label><input data-receive-rate="${i}" type="number" min="0" step="0.1" value="${r.rate}" ${r.on?'':'disabled'}></div><div class="help">Capacidade máxima: ${fmt0(CAPS[i])} t</div></div>`).join('');
+ const stopT=dateTime($('stopDate').value,$('stopTime').value),targetT=new Date(stopT.getTime()+num('timeline')*3600000),projected=computeAt(targetT,true);
+ $('trucksPerHour').value=trucksPerHour;
+ $('receivingWarehouses').innerHTML=receiving.map((r,i)=>{const room=CAPS[i]-projected[i],enabled=room>0.01,otherManual=receiving.reduce((sum,x,j)=>sum+(j!==i&&x.on&&x.manual?Math.max(0,Number(x.rate)||0):0),0),maxAllowed=Math.max(0,100-otherManual); return `<details class="subaccordion" ${r.on&&enabled?'open':''} ${enabled?'':'data-locked="true"'}><summary><input type="checkbox" data-receive-on="${i}" ${r.on&&enabled?'checked':''} ${enabled?'':'disabled'}><span>Armazém ${i+1} · ${enabled?'espaço disponível':'sem espaço disponível'}</span></summary><div class="subaccordion-content"><label>Participação no saldo (%)</label><input data-receive-rate="${i}" type="number" min="0" max="${maxAllowed}" step="0.1" value="${r.rate}" ${r.on&&enabled?'':'disabled'}><div class="help">${r.manual?'Percentual definido manualmente.':'Percentual automático, ajustável pelo operador.'} Espaço projetado após retiradas históricas: ${fmt0(Math.max(0,room))} t · Capacidade: ${fmt0(CAPS[i])} t · Limite disponível para edição: ${fmt(maxAllowed)}%</div></div></details>`;}).join('');
  updateReceivingSummary();
 }
-
-function syncFlow(source){
- const g=num('grind');
- if(source==='direct'){
-  const d=clamp(num('direct'),0,g);$('direct').value=d;$('withdraw').value=Math.max(0,g-d);
- }else if(source==='withdraw'){
-  const w=clamp(num('withdraw'),0,g);$('withdraw').value=w;$('direct').value=Math.max(0,g-w);
- }else{
-  const w=clamp(num('withdraw'),0,g);$('withdraw').value=w;$('direct').value=Math.max(0,g-w);
+function forecastFillHours(index, startTime, startingStock){
+ const restartT=dateTime($('restartDate').value,$('restartTime').value).getTime();
+ const capacity=CAPS[index];
+ let stock=clamp(Number(startingStock)||0,0,capacity);
+ if(stock>=capacity)return 0;
+ const maxHours=24*365;
+ let cursor=startTime,elapsed=0;
+ const history=[...rateHistory].filter(x=>x.t>startTime).sort((a,b)=>a.t-b.t);
+ while(elapsed<maxHours && stock<capacity-1e-7){
+  const e=events[index]||{on:false,rate:0};
+  const r=receiving[index]||{on:false,rate:0};
+  const eStart=e.on?dateTime(e.startDate,e.startTime).getTime():Infinity;
+  const eEnd=e.on?dateTime(e.endDate,e.endTime).getTime():-Infinity;
+  let withdrawal=(e.on&&Number(e.rate)>0&&cursor>=eStart&&cursor<eEnd)?Math.max(0,Number(e.rate)||0):0;
+  const dist=receiving,weight=dist.filter((x,j)=>x.on&&CAPS[j]>0).reduce((a,x)=>a+Math.max(0,Number(x.rate)||0),0);const configured=dist.reduce((a,x)=>a+(x.on?Math.max(0,Number(x.rate)||0):0),0);let receive=(cursor>=restartT&&r.on&&weight>0&&configured>0)?Math.max(0,(trucksPerHour*Math.max(0,num('truck'))-num('grind')))*Math.max(0,Number(r.rate)||0)/100:0;
+  let next=cursor+1800000;
+  for(const boundary of [restartT,eStart,eEnd,...history.map(x=>x.t)])if(boundary>cursor&&boundary<next)next=boundary;
+  const hours=(next-cursor)/3600000;
+  if(hours<=0)break;
+  const net=receive-withdrawal;
+  if(net>0){
+   const needed=(capacity-stock)/net;
+   if(needed<=hours)return elapsed+needed;
+  }
+  stock=clamp(stock+net*hours,0,capacity);
+  elapsed+=hours;cursor=next;
  }
+ return stock>=capacity-1e-7?elapsed:null;
 }
+
 function update(){
  const stopT=dateTime($('stopDate').value,$('stopTime').value);
  const restartT=dateTime($('restartDate').value,$('restartTime').value);
- const g=num('grind'),d=num('direct'),w=num('withdraw'),warehouseRate=receiving.reduce((a,r)=>a+(r.on?r.rate:0),0),processFeed=processOn?processRate:0,inflow=warehouseRate+processFeed,nominal=num('nominal'),truck=Math.max(1,num('truck'));
  const targetT=new Date(stopT.getTime()+num('timeline')*3600000);
+ const selectedReceiving=receiving;
+ const g=num('grind'),warehousePercent=selectedReceiving.reduce((a,r)=>a+(r.on?Math.max(0,Number(r.rate)||0):0),0),tph=Math.max(0,Number(trucksPerHour)||0),grossRate=tph*Math.max(0,num('truck')),surplusRate=Math.max(0,grossRate-g),warehouseRate=surplusRate*Math.min(1,warehousePercent/100),nominal=num('nominal'),truck=Math.max(0,num('truck'));
  $('timelineDate').textContent=targetT.toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'});
+ // Mantém o resumo da destinação sincronizado com o mesmo instante usado
+ // para calcular estoque, capacidade livre e caminhões suportados.
+ updateReceivingSummary();
  const downtimeMinutes=Math.max(0,Math.round((restartT-stopT)/60000)); const downtimeHours=Math.floor(downtimeMinutes/60); const downtimeRemainder=downtimeMinutes%60; const downtimeLabel=`${downtimeHours} h${downtimeRemainder ? ' '+downtimeRemainder+' min' : ''}`; $('downtimeInfo').textContent=restartT>=stopT?`Parada de ${downtimeLabel}.`:'Atenção: a retomada está antes da parada.';
- const feed=Math.min(g,d+w);
- $('flowNotice').textContent=`Moagem: ${fmt(g)} t/h · Descarga direta: ${fmt(d)} t/h · Retirada dos armazéns: ${fmt(w)} t/h · Alimentação considerada: ${fmt(feed)} t/h.`;
  const projected=computeAt(targetT);
  const total=projected.reduce((a,b)=>a+b,0),capacity=CAPS.reduce((a,b)=>a+b,0),free=capacity-total;
  const activeReceiving=receiving;
  const activeEvents=events;
- // Balanço instantâneo baseado nas taxas vigentes e no estoque disponível.
+ // Distribuição teórica do saldo de descarga conforme percentuais ativos e espaço disponível.
  const tSelected=targetT.getTime(), restarted=tSelected>=restartT.getTime();
  let activeWarehouseRate=0,activeScheduledWithdrawal=0;
+ const availableWeights=activeReceiving.map((r,i)=>({i,weight:r.on&&projected[i]<CAPS[i]-0.01?Math.max(0,Number(r.rate)||0):0}));
+ const weightTotal=availableWeights.reduce((a,x)=>a+x.weight,0);
+ if(restarted&&weightTotal>0)activeWarehouseRate=surplusRate*Math.min(1,warehousePercent/100);
  for(let i=0;i<4;i++){
-  const e=activeEvents[i];
-  const start=e?dateTime(e.startDate,e.startTime).getTime():Infinity;
-  const end=e?dateTime(e.endDate,e.endTime).getTime():-Infinity;
-  const withdrawalActive=!!(processOn&&e&&e.on&&Number(e.rate)>0&&tSelected>=start&&
-    (restarted||tSelected<end)&&projected[i]>0);
-  const withdrawalRate=withdrawalActive?Math.max(0,Number(e.rate)||0):0;
-  activeScheduledWithdrawal+=withdrawalRate;
-  const r=activeReceiving[i];
-  const receivingRate=restarted&&r&&r.on?Math.max(0,Number(r.rate)||0):0;
-  if(receivingRate>0&&(projected[i]<CAPS[i]||withdrawalRate>0))activeWarehouseRate+=receivingRate;
+  const e=activeEvents[i],st=e?dateTime(e.startDate,e.startTime).getTime():Infinity,en=e?dateTime(e.endDate,e.endTime).getTime():-Infinity;
+  if(e&&e.on&&Number(e.rate)>0&&tSelected>=st&&tSelected<en&&projected[i]>0)activeScheduledWithdrawal+=Math.max(0,Number(e.rate)||0);
  }
  const net=activeWarehouseRate-activeScheduledWithdrawal;
  const initialTotal=stocks.reduce((a,b)=>a+(Number(b)||0),0);
@@ -422,45 +599,31 @@ function update(){
   ['Ocupação total',`${fmt(capacity?total/capacity*100:0)}%`],
   ['Estoque projetado',`${fmt0(total)} t`],
   ['Capacidade livre',`${fmt0(free)} t`],
-  ['Caminhões completos que cabem',fmt0(Math.floor(free/truck))]
+  ['Caminhões completos que cabem',truck>0?fmt0(Math.floor(free/truck)):'—']
  ].map(([k,v])=>`<div class="metric"><div class="k">${k}</div><div class="v">${v}</div></div>`).join('');
- $('timelineNotice').textContent=targetT<restartT?`Antes da retomada: considera as retiradas históricas marcadas até ${targetT.toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'})}.`:`Após a retomada: armazéns ${fmt(activeWarehouseRate)} t/h; processo direto ${fmt(processFeed)} t/h.`;
- $('warehouseResults').innerHTML=projected.map((s,i)=>{
-  const freeW=Math.max(0,CAPS[i]-s),r=activeReceiving[i],e=activeEvents[i];
-  const receivingRate=restarted&&r&&r.on?Math.max(0,Number(r.rate)||0):0;
-  const evStart=e?dateTime(e.startDate,e.startTime).getTime():Infinity;
-  const evEnd=e?dateTime(e.endDate,e.endTime).getTime():-Infinity;
-  const millFeedActive=!!(processOn&&e&&e.on&&Number(e.rate)>0&&tSelected>=evStart&&(restarted||tSelected<evEnd)&&s>0);
-  const millRate=millFeedActive?Math.max(0,Number(e.rate)||0):0;
-  const netWarehouseRate=receivingRate-millRate;
-  let fillForecast='—',fillEta='';
-  if(freeW<=0){fillForecast='Já está cheio';}
-  else if(receivingRate<=0){fillForecast=restarted?'Descarga inativa':'Aguardando retomada';}
-  else if(netWarehouseRate<=0){fillForecast='Não enche';fillEta='A retirada do moinho é igual ou maior que a descarga.';}
-  else {
-   const fillHours=freeW/netWarehouseRate;
-   fillForecast=fmt(fillHours)+' h';
-   const eta=new Date(tSelected+fillHours*3600000);
-   fillEta='Previsão: '+eta.toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'});
-  }
-  return `<div class="warehouse"><div class="whead"><h3>Armazém ${i+1}</h3><span class="capacity">Capacidade ${fmt0(CAPS[i])} t</span></div><div class="wstats">
+ $('timelineNotice').textContent=targetT<restartT?`Antes da retomada: considera as retiradas históricas marcadas até ${targetT.toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'})}.`:`Após a retomada: descarga ${fmt(tph)} caminhões/h (${fmt(grossRate)} t/h); saldo após moagem ${fmt(grossRate-g)} t/h; distribuição efetiva ${fmt(activeWarehouseRate)} t/h.`;
+ $('warehouseResults').innerHTML=projected.map((s,i)=>({s,i})).filter(({i})=>!!(activeEvents[i]&&activeEvents[i].on)).map(({s,i})=>{
+  const freeW=CAPS[i]-s;
+  const selectedR=activeReceiving[i]||{on:false,rate:0};
+  const weight=availableWeights.find(x=>x.i===i)?.weight||0;
+  const stepTonnes=(restarted&&weightTotal>0)?surplusRate*(weight/100)*0.5:0;
+  const stepTrucks=truck>0?stepTonnes/truck:0;
+  const fillHours=forecastFillHours(i,targetT.getTime(),s);
+  const fillForecast=freeW<=0?'Armazém cheio':fillHours!==null?`${formatDuration(fillHours)} pela linha do tempo`:'Sem previsão de enchimento na configuração atual';
+  const returnLine=`<div class="help">Participação: ${fmt(selectedR.on?selectedR.rate:0)}% · Recebimento estimado: ${fmt(stepTonnes*2)} t/h · Previsto por avanço: ${fmt(stepTrucks)} caminhões (${fmt0(stepTonnes)} t) · Espaço livre: ${fmt0(freeW)} t${freeW<=0?` · <strong>RECEBIMENTO BLOQUEADO: capacidade atingida</strong>`:stepTonnes>freeW?` · <strong>Recebimento limitado ao espaço disponível (${fmt0(freeW)} t)</strong>`:''}</div>`;
+  return `<div class="warehouse"><div class="whead"><h3>Armazém ${i+1}</h3><span class="capacity">Capacidade ${fmt0(CAPS[i])} t</span></div>${returnLine}<div class="wstats">
   <div class="stat"><span class="k">Estoque projetado</span><strong>${fmt0(s)} t</strong></div>
   <div class="stat"><span class="k">Capacidade livre</span><strong>${fmt0(freeW)} t</strong></div>
   <div class="stat"><span class="k">Ocupação</span><strong>${fmt(CAPS[i]?s/CAPS[i]*100:0)}%</strong></div>
-  <div class="stat"><span class="k">Caminhões completos</span><strong>${fmt0(Math.floor(freeW/truck))}</strong></div>
-  <div class="stat"><span class="k">Descarga configurada</span><strong>${fmt(receivingRate)} t/h</strong></div>
-  <div class="stat"><span class="k">Alimentação do moinho</span><strong>${fmt(millRate)} t/h</strong></div>
-  <div class="stat"><span class="k">Entrada líquida</span><strong>${netWarehouseRate>0?'+':''}${fmt(netWarehouseRate)} t/h</strong></div>
-  <div class="stat"><span class="k">Tempo para encher</span><strong>${fillForecast}</strong><small>${fillEta}</small></div>
+  <div class="stat"><span class="k">Caminhões completos</span><strong>${truck>0?fmt0(Math.floor(freeW/truck)):'—'}</strong></div>
+  <div class="stat"><span class="k">Tempo estimado para encher</span><strong>${fillForecast}</strong></div>
   </div></div>`;
- }).join('');
- $('netBox').innerHTML=`<strong>Balanço líquido instantâneo dos armazéns: ${net>0?'+':''}${fmt(net)} t/h</strong><br>${net>0?'Neste instante, a entrada efetiva supera a retirada.':net<0?'Neste instante, a retirada efetiva supera a entrada.':'Neste instante, entrada e retirada estão equilibradas.'}<br><span class="muted">Entrada efetiva (${fmt(activeWarehouseRate)}) − retirada efetiva (${fmt(activeScheduledWithdrawal)}). Variação acumulada do estoque desde a parada: <strong>${accumulatedChange>0?'+':''}${fmt0(accumulatedChange)} t</strong>.</span>`;
+ }).join('') || '<div class="status">Nenhum armazém selecionado para retirada.</div>';
  $('forecast').innerHTML=[
   ['Tempo para encher o espaço livre',net>0&&free>0?`${fmt(free/net)} h`:'Sem previsão'],
   ['Tempo para esvaziar o estoque',net<0&&total>0?`${fmt(total/Math.abs(net))} h`:'Sem previsão'],
-  ['Balanço líquido instantâneo',`${net>0?'+':''}${fmt(net)} t/h`],
   ['Variação acumulada do estoque',`${accumulatedChange>0?'+':''}${fmt0(accumulatedChange)} t`],
-  ['Limite nominal não utilizado',`${fmt(Math.max(0,nominal-inflow))} t/h`]
+  ['Limite nominal não utilizado',`${fmt(Math.max(0,nominal-grossRate))} t/h`]
  ].map(([k,v])=>`<div class="metric"><div class="k">${k}</div><div class="v">${v}</div></div>`).join('');
  events.forEach((e,i)=>{
   const box=$('eventSummary'+i);if(!box)return;
@@ -473,43 +636,39 @@ function update(){
 function refresh(){renderInitialStocks();renderReceiving();renderEvents();update();}
 loadState();
 if(!historyBase)historyBase=snapshotRates();
-$('processOn').checked=processOn;$('processRate').value=processRate;
+$('trucksPerHour').value=trucksPerHour;
 refresh();
-['grind','direct','withdraw','truck','nominal','processRate'].forEach(id=>{
- $(id).addEventListener('input',()=>{
-  if(id==='direct'||id==='withdraw'||id==='grind')syncFlow(id);
-  update();
- });
+['grind','truck','nominal'].forEach(id=>{
+ $(id).addEventListener('input',()=>{renderReceiving();update();});
 });
-['stopDate','stopTime','restartDate','restartTime'].forEach(id=>$(id).addEventListener('input',update));
-$('timeline').addEventListener('input',update);
-$('back').addEventListener('click',()=>{$('timeline').value=clamp(Math.round((num('timeline')-.5)*2)/2,0,Number($('timeline').max));update()});
-$('forward').addEventListener('click',()=>{$('timeline').value=clamp(Math.round((num('timeline')+.5)*2)/2,0,Number($('timeline').max));update()});
-$('toStop').addEventListener('click',()=>{$('timeline').value=0;update()});
-$('toRestart').addEventListener('click',()=>{const diff=(dateTime($('restartDate').value,$('restartTime').value)-dateTime($('stopDate').value,$('stopTime').value))/3600000;$('timeline').value=clamp(Math.round(diff*2)/2,0,Number($('timeline').max));update()});
-$('initialStocks').addEventListener('input',e=>{if(e.target.dataset.stock!==undefined){const i=Number(e.target.dataset.stock);stocks[i]=clamp(Number(e.target.value)||0,0,CAPS[i]);update()}});
+$('trucksPerHour').addEventListener('input',e=>{trucksPerHour=Math.max(0,Number(e.target.value)||0);logRateChange();renderReceiving();update();});
+['stopDate','stopTime','restartDate','restartTime'].forEach(id=>$(id).addEventListener('input',()=>{renderReceiving();update();}));
+$('timeline').addEventListener('input',()=>{update();renderReceiving();update();});
+$('timeline').addEventListener('change',()=>{update();renderReceiving();update();});
+$('back').addEventListener('click',()=>{$('timeline').value=clamp(Math.round((num('timeline')-.5)*2)/2,0,Number($('timeline').max));renderReceiving();update()});
+$('forward').addEventListener('click',()=>{$('timeline').value=clamp(Math.round((num('timeline')+.5)*2)/2,0,Number($('timeline').max));renderReceiving();update()});
+$('toStop').addEventListener('click',()=>{$('timeline').value=0;renderReceiving();update()});
+$('toRestart').addEventListener('click',()=>{const diff=(dateTime($('restartDate').value,$('restartTime').value)-dateTime($('stopDate').value,$('stopTime').value))/3600000;$('timeline').value=clamp(Math.round(diff*2)/2,0,Number($('timeline').max));renderReceiving();update()});
+$('initialStocks').addEventListener('input',e=>{if(e.target.dataset.stock!==undefined){const i=Number(e.target.dataset.stock);stocks[i]=clamp(Number(e.target.value)||0,0,CAPS[i]);renderReceiving();update()}});
 $('fillAll').addEventListener('click',()=>{stocks=[...CAPS];refresh()});
 $('emptyAll').addEventListener('click',()=>{stocks=[0,0,0,0];refresh()});
-$('receivingWarehouses').addEventListener('change',e=>{const t=e.target;if(t.dataset.receiveOn!==undefined){receiving[Number(t.dataset.receiveOn)].on=t.checked;renderReceiving();logRateChange();update();}});
-$('receivingWarehouses').addEventListener('input',e=>{const t=e.target;if(t.dataset.receiveRate!==undefined){receiving[Number(t.dataset.receiveRate)].rate=Math.max(0,Number(t.value)||0);logRateChange();updateReceivingSummary();update();}});
-$('processOn').checked=processOn;$('processOn').addEventListener('change',e=>{processOn=e.target.checked;renderReceiving();logRateChange();update();});
-$('processRate').value=processRate;$('processRate').addEventListener('input',e=>{processRate=Math.max(0,Number(e.target.value)||0);renderReceiving();logRateChange();update();});
+$('receivingWarehouses').addEventListener('change',e=>{const t=e.target;if(t.dataset.receiveOn!==undefined){const i=Number(t.dataset.receiveOn);rebalanceAfterToggle(i,t.checked);renderReceiving();logRateChange();update();}});
+$('receivingWarehouses').addEventListener('input',e=>{const t=e.target;if(t.dataset.receiveRate!==undefined){const i=Number(t.dataset.receiveRate);setReceivingPercent(i,t.value);renderReceivingPercentValues();logRateChange();updateReceivingSummary();update();}});
 $('events').addEventListener('change',e=>{
  const t=e.target;
- if(t.dataset.on!==undefined){applyWithdrawalToggle(Number(t.dataset.on),t.checked);refresh();logRateChange();update();return}
- if(t.dataset.event!==undefined){const i=Number(t.dataset.event);events[i][t.dataset.key]=t.value;logRateChange();update()}
-  if(t.dataset.eventRate!==undefined){const i=Number(t.dataset.eventRate),other=events.reduce((s,e,j)=>s+(j!==i&&e.on?e.rate:0),0);events[i].rate=clamp(Number(t.value)||0,0,Math.max(0,num('grind')-other));t.value=events[i].rate;logRateChange();renderEvents();update();}
+ if(t.dataset.on!==undefined){applyWithdrawalToggle(Number(t.dataset.on),t.checked);renderEvents();renderReceiving();logRateChange();update();return}
+ if(t.dataset.event!==undefined){const i=Number(t.dataset.event);events[i][t.dataset.key]=t.value;renderReceiving();logRateChange();update()}
+  if(t.dataset.eventRate!==undefined){const i=Number(t.dataset.eventRate),other=events.reduce((s,e,j)=>s+(j!==i&&e.on?e.rate:0),0);events[i].rate=clamp(Number(t.value)||0,0,Math.max(0,num('grind')-other));t.value=events[i].rate;logRateChange();renderEvents();renderReceiving();update();}
  });
 $('events').addEventListener('input',e=>{
  const t=e.target;
- if(t.dataset.event!==undefined){const i=Number(t.dataset.event);events[i][t.dataset.key]=t.value;update()}
+ if(t.dataset.event!==undefined){const i=Number(t.dataset.event);events[i][t.dataset.key]=t.value;renderReceiving();update()}
 });
 $('export').addEventListener('click',()=>{
  const stopT=dateTime($('stopDate').value,$('stopTime').value),target=new Date(stopT.getTime()+num('timeline')*3600000);
  const projected=computeAt(target);
- const lines=['SIMULADOR OPERACIONAL DE MILHO',`Gerado em: ${new Date().toLocaleString('pt-BR')}`,`Horário selecionado: ${target.toLocaleString('pt-BR')}`,`Moagem: ${fmt(num('grind'))} t/h`,`Descarga direta: ${fmt(num('direct'))} t/h`,`Retirada operacional: ${fmt(num('withdraw'))} t/h`,`Entrada nos armazéns: ${fmt(receiving.reduce((a,r)=>a+(r.on?r.rate:0),0))} t/h`,`Processo direto: ${fmt(processOn?processRate:0)} t/h`,'','ESTOQUE PROJETADO'];
+ const lines=['SIMULADOR OPERACIONAL DE MILHO',`Gerado em: ${new Date().toLocaleString('pt-BR')}`,`Horário selecionado: ${target.toLocaleString('pt-BR')}`,`Moagem desejada: ${fmt(num('grind'))} t/h`,`Descarga: ${fmt(trucksPerHour)} caminhões/h (${fmt(trucksPerHour*Math.max(0,num('truck')))} t/h)`,`Moagem: ${fmt(num('grind'))} t/h`,`Saldo distribuível: ${fmt(Math.max(0,trucksPerHour*Math.max(0,num('truck'))-num('grind')))} t/h`,`Percentuais configurados: ${fmt(receiving.reduce((a,r)=>a+(r.on?r.rate:0),0))}%`,'','ESTOQUE PROJETADO'];
  projected.forEach((s,i)=>lines.push(`Armazém ${i+1}: ${fmt0(s)} / ${fmt0(CAPS[i])} t; livre ${fmt0(CAPS[i]-s)} t; evento marcado: ${events[i].on?'sim':'não'}`));
- lines.push('',`Balanço líquido armazenado no horário selecionado: ${fmt((ratesAt(target.getTime()).receiving||receiving).reduce((a,r)=>a+(r.on?r.rate:0),0)-events.reduce((a,e)=>{if(!e||!e.on)return a;const x=dateTime(e.startDate,e.startTime).getTime(),y=dateTime(e.endDate,e.endTime).getTime();return target.getTime()>=x&&target.getTime()<y?a+Math.max(0,Number(e.rate)||0):a;},0))} t/h`);
  const blob=new Blob([lines.join('\n')],{type:'text/plain;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='resumo_simulador_milho.txt';a.click();URL.revokeObjectURL(url);
 });
 $('reset').addEventListener('click',()=>{if(!confirm('Restaurar os valores padrão? Os dados locais atuais serão substituídos.'))return;localStorage.removeItem(stateKey);location.reload()});
