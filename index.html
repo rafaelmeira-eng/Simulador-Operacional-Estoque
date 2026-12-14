@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#FFFFFF">
 <meta name="description" content="Simulador offline de descarga, moagem e estoque de milho em quatro armazéns.">
-<meta name="simulator-version" content="2026-10-26-corrigido-3">
+<meta name="simulator-version" content="2026-12-13-corrigido-5">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.png" type="image/png">
 <title>Simulador Operacional de Milho</title>
@@ -321,17 +321,19 @@ function computeAt(targetT){
  const stopT=dateTime($('stopDate').value,$('stopTime').value);
  const restartT=dateTime($('restartDate').value,$('restartTime').value);
  const from=stopT.getTime(),to=targetT.getTime();
- // stocks são o saldo-base informado pelo usuário; o estoque projetado é sempre
- // recalculado a partir desse saldo, sem depender de snapshots antigos do navegador.
  let result=stocks.map((v,i)=>clamp(Number(v)||0,0,CAPS[i]));
  if(to<=from)return result;
  const boundaries=[from,to];
  const addBoundary=t=>{if(Number.isFinite(t)&&t>from&&t<to)boundaries.push(t);};
  addBoundary(restartT.getTime());
- for(const e of events){
-  if(!e)continue;
-  addBoundary(dateTime(e.startDate,e.startTime).getTime());
-  addBoundary(dateTime(e.endDate,e.endTime).getTime());
+ for(const ev of rateHistory)addBoundary(Number(ev.t));
+ const baseSnap=historyBase||snapshotRates();
+ for(const snap of [baseSnap,...rateHistory.map(ev=>ev.snap)]){
+  for(const e of (snap.events||[])){
+   if(!e)continue;
+   addBoundary(dateTime(e.startDate,e.startTime).getTime());
+   addBoundary(dateTime(e.endDate,e.endTime).getTime());
+  }
  }
  boundaries.sort((a,b)=>a-b);
  const points=boundaries.filter((v,i,arr)=>i===0||v!==arr[i-1]);
@@ -339,23 +341,22 @@ function computeAt(targetT){
   const a=points[j],b=points[j+1],mid=a+(b-a)/2,h=(b-a)/3600000;
   if(h<=0)continue;
   const afterRestart=mid>=restartT.getTime();
+  const snap=ratesAt(mid);
+  const receiveList=snap.receiving||receiving;
+  const eventList=snap.events||events;
+  // Com alimentação direta desativada, não desconta consumo dos armazéns.
+  const withdrawalEnabled=!!snap.processOn;
   for(let i=0;i<4;i++){
-   const e=events[i],r=receiving[i];
+   const e=eventList[i],r=receiveList[i];
    let withdrawalRate=0;
-   if(e&&e.on&&Number(e.rate)>0){
+   if(withdrawalEnabled&&e&&e.on&&Number(e.rate)>0){
     const start=dateTime(e.startDate,e.startTime).getTime();
     const end=dateTime(e.endDate,e.endTime).getTime();
     if(afterRestart){
-     // Depois da retomada, o armazém marcado continua em retirada desde o início
-     // configurado, mesmo que a janela histórica já tenha terminado.
      if(mid>=Math.min(start,restartT.getTime()))withdrawalRate=Math.max(0,Number(e.rate)||0);
-    }else if(mid>=start&&mid<end){
-     // Antes da retomada, só aplica a retirada dentro da janela programada.
-     withdrawalRate=Math.max(0,Number(e.rate)||0);
-    }
+    }else if(mid>=start&&mid<end)withdrawalRate=Math.max(0,Number(e.rate)||0);
    }
    const receiveRate=afterRestart&&r&&r.on?Math.max(0,Number(r.rate)||0):0;
-   // Aplica o saldo líquido no intervalo e respeita os limites físicos.
    result[i]=clamp(result[i]+(receiveRate-withdrawalRate)*h,0,CAPS[i]);
   }
  }
@@ -406,7 +407,7 @@ function update(){
   const e=activeEvents[i];
   const start=e?dateTime(e.startDate,e.startTime).getTime():Infinity;
   const end=e?dateTime(e.endDate,e.endTime).getTime():-Infinity;
-  const withdrawalActive=!!(e&&e.on&&Number(e.rate)>0&&tSelected>=start&&
+  const withdrawalActive=!!(processOn&&e&&e.on&&Number(e.rate)>0&&tSelected>=start&&
     (restarted||tSelected<end)&&projected[i]>0);
   const withdrawalRate=withdrawalActive?Math.max(0,Number(e.rate)||0):0;
   activeScheduledWithdrawal+=withdrawalRate;
@@ -425,12 +426,32 @@ function update(){
  ].map(([k,v])=>`<div class="metric"><div class="k">${k}</div><div class="v">${v}</div></div>`).join('');
  $('timelineNotice').textContent=targetT<restartT?`Antes da retomada: considera as retiradas históricas marcadas até ${targetT.toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'})}.`:`Após a retomada: armazéns ${fmt(activeWarehouseRate)} t/h; processo direto ${fmt(processFeed)} t/h.`;
  $('warehouseResults').innerHTML=projected.map((s,i)=>{
-  const freeW=CAPS[i]-s;
+  const freeW=Math.max(0,CAPS[i]-s),r=activeReceiving[i],e=activeEvents[i];
+  const receivingRate=restarted&&r&&r.on?Math.max(0,Number(r.rate)||0):0;
+  const evStart=e?dateTime(e.startDate,e.startTime).getTime():Infinity;
+  const evEnd=e?dateTime(e.endDate,e.endTime).getTime():-Infinity;
+  const millFeedActive=!!(processOn&&e&&e.on&&Number(e.rate)>0&&tSelected>=evStart&&(restarted||tSelected<evEnd)&&s>0);
+  const millRate=millFeedActive?Math.max(0,Number(e.rate)||0):0;
+  const netWarehouseRate=receivingRate-millRate;
+  let fillForecast='—',fillEta='';
+  if(freeW<=0){fillForecast='Já está cheio';}
+  else if(receivingRate<=0){fillForecast=restarted?'Descarga inativa':'Aguardando retomada';}
+  else if(netWarehouseRate<=0){fillForecast='Não enche';fillEta='A retirada do moinho é igual ou maior que a descarga.';}
+  else {
+   const fillHours=freeW/netWarehouseRate;
+   fillForecast=fmt(fillHours)+' h';
+   const eta=new Date(tSelected+fillHours*3600000);
+   fillEta='Previsão: '+eta.toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'});
+  }
   return `<div class="warehouse"><div class="whead"><h3>Armazém ${i+1}</h3><span class="capacity">Capacidade ${fmt0(CAPS[i])} t</span></div><div class="wstats">
   <div class="stat"><span class="k">Estoque projetado</span><strong>${fmt0(s)} t</strong></div>
   <div class="stat"><span class="k">Capacidade livre</span><strong>${fmt0(freeW)} t</strong></div>
   <div class="stat"><span class="k">Ocupação</span><strong>${fmt(CAPS[i]?s/CAPS[i]*100:0)}%</strong></div>
   <div class="stat"><span class="k">Caminhões completos</span><strong>${fmt0(Math.floor(freeW/truck))}</strong></div>
+  <div class="stat"><span class="k">Descarga configurada</span><strong>${fmt(receivingRate)} t/h</strong></div>
+  <div class="stat"><span class="k">Alimentação do moinho</span><strong>${fmt(millRate)} t/h</strong></div>
+  <div class="stat"><span class="k">Entrada líquida</span><strong>${netWarehouseRate>0?'+':''}${fmt(netWarehouseRate)} t/h</strong></div>
+  <div class="stat"><span class="k">Tempo para encher</span><strong>${fillForecast}</strong><small>${fillEta}</small></div>
   </div></div>`;
  }).join('');
  $('netBox').innerHTML=`<strong>Balanço líquido instantâneo dos armazéns: ${net>0?'+':''}${fmt(net)} t/h</strong><br>${net>0?'Neste instante, a entrada efetiva supera a retirada.':net<0?'Neste instante, a retirada efetiva supera a entrada.':'Neste instante, entrada e retirada estão equilibradas.'}<br><span class="muted">Entrada efetiva (${fmt(activeWarehouseRate)}) − retirada efetiva (${fmt(activeScheduledWithdrawal)}). Variação acumulada do estoque desde a parada: <strong>${accumulatedChange>0?'+':''}${fmt0(accumulatedChange)} t</strong>.</span>`;
